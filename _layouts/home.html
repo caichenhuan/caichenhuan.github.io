@@ -1,0 +1,154 @@
+---
+layout: default
+---
+{%- assign author = site.author -%}
+<section class="hero" id="about" aria-label="About">
+  <div class="hero-text">
+    <h1 class="hero-name">{{ author.name }}{% if author.native_name %} <span class="hero-name-alt" lang="zh-CN">{{ author.native_name }}</span>{% endif %}</h1>
+    <p class="hero-role">
+      <span>{{ author.role }}</span>
+      <span class="hero-location">{% include icon.html name="pin" %}{{ author.location }}</span>
+    </p>
+
+    <div class="hero-bio">
+      {{ content }}
+    </div>
+
+    {%- if author.availability %}
+    <p class="availability"><span class="dot" aria-hidden="true"></span>{{ author.availability }}</p>
+    {%- endif %}
+
+    <ul class="hero-links" aria-label="Links">
+      <li><a class="button button-primary" href="{{ author.cv_en | relative_url }}">{% include icon.html name="cv" %}CV</a></li>
+      {%- if author.cv_zh %}
+      <li><a class="button" href="{{ author.cv_zh | relative_url }}" lang="zh-CN">{% include icon.html name="cv" %}中文简历</a></li>
+      {%- endif %}
+      <li><a class="button" href="mailto:{{ author.email }}">{% include icon.html name="mail" %}Email</a></li>
+      {%- if author.googlescholar %}
+      <li><a class="button" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{% include icon.html name="scholar" %}Scholar</a></li>
+      {%- endif %}
+      <li><a class="button" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub</a></li>
+      <li><a class="button" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <figure class="hero-photo">
+    <img src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.short_name | default: author.name }}" width="520" height="520" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="section" id="news" aria-labelledby="news-title">
+  <div class="section-head"><h2 class="section-title" id="news-title">News</h2></div>
+  <ul class="news">
+    {%- for item in site.data.news %}
+    <li><time>{{ item.date }}</time><span>{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="publications" aria-labelledby="publications-title">
+  <div class="section-head">
+    <h2 class="section-title" id="publications-title">Publications</h2>
+    <p class="section-note">* Equal contribution</p>
+  </div>
+  {%- for item in site.data.publications %}
+  {% include research-item.html item=item %}
+  {%- endfor %}
+</section>
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="section-head"><h2 class="section-title" id="projects-title">Research &amp; Projects</h2></div>
+  {%- for item in site.data.projects %}
+  {% include research-item.html item=item %}
+  {%- endfor %}
+</section>
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="section-head"><h2 class="section-title" id="experience-title">Experience</h2></div>
+  <ul class="rows">
+    {%- for item in site.data.experience %}
+    {%- capture details_id %}exp-{{ forloop.index }}-details{% endcapture %}
+    <li class="row">
+      <div class="row-head">
+        <div>
+          <h3 class="row-title">{{ item.org }}</h3>
+          <p class="row-sub">{{ item.role }}</p>
+        </div>
+        <div class="row-meta">
+          {%- if item.date %}<p class="row-date">{{ item.date }}</p>{% endif %}
+          {%- if item.location %}<p class="row-location">{{ item.location }}</p>{% endif %}
+        </div>
+      </div>
+      {%- if item.summary %}
+      <p class="row-text">{{ item.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- endif %}
+      {%- if item.details %}
+      <div class="entry-links">
+        <button class="chip chip-toggle" type="button" data-toggle aria-expanded="false" aria-controls="{{ details_id }}"><span class="label">Details</span>{% include icon.html name="chevron" %}</button>
+      </div>
+      <div class="details" id="{{ details_id }}">
+        <ul>
+          {%- for d in item.details %}
+          <li>{{ d | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="education" aria-labelledby="education-title">
+  <div class="section-head"><h2 class="section-title" id="education-title">Education</h2></div>
+  <ul class="rows">
+    {%- for item in site.data.education %}
+    <li class="row">
+      <div class="row-head">
+        <div>
+          <h3 class="row-title">{{ item.school }}</h3>
+          <p class="row-sub">{{ item.degree }}</p>
+        </div>
+        <div class="row-meta">
+          <p class="row-date">{{ item.date }}</p>
+          {%- if item.location %}<p class="row-location">{{ item.location }}</p>{% endif %}
+        </div>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="awards" aria-labelledby="awards-title">
+  <div class="section-head"><h2 class="section-title" id="awards-title">Honors &amp; Awards</h2></div>
+  <ul class="rows rows-compact">
+    {%- for item in site.data.awards %}
+    <li class="row">
+      <div class="row-head">
+        <div>
+          <h3 class="row-title">{{ item.title }}</h3>
+          <p class="row-sub">{{ item.event }}</p>
+        </div>
+        <div class="row-meta"><p class="row-date">{{ item.year }}</p></div>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="section-head"><h2 class="section-title" id="skills-title">Skills</h2></div>
+  <dl class="skills">
+    {%- for group in site.data.skills %}
+    <div>
+      <dt>{{ group.group }}</dt>
+      <dd>{{ group.items | join: " · " }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+
+<section class="section section-contact" id="contact" aria-labelledby="contact-title">
+  <div class="section-head"><h2 class="section-title" id="contact-title">Contact</h2></div>
+  <p>The best way to reach me is by email: <a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email2 %} or <a href="mailto:{{ author.email2 }}">{{ author.email2 }}</a>{% endif %}.</p>
+</section>

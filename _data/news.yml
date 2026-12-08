@@ -1,0 +1,12 @@
+# Newest first. `text` supports Markdown.
+- date: Jul 2026
+  text: "**ShapeNav**, our work on multi-floor vision-and-language navigation, was accepted to **ACM Multimedia 2026**."
+
+- date: Jul 2026
+  text: "Started my Master's thesis with ETH Zurich, working on camera geolocation from a single landmark photo."
+
+- date: Aug 2025
+  text: "Joined the Computer Vision and Geometry Group at ETH Zurich to work on sparse-view 3D Gaussian Splatting."
+
+- date: Jul 2025
+  text: "**STaR**, our work on long-form dense video captioning, was accepted to **ECAI 2025**."

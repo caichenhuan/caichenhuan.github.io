@@ -1,0 +1,43 @@
+{%- assign item = include.item -%}
+{%- assign primary = item.links | first -%}
+<article class="entry" id="{{ item.id }}">
+  {%- if item.thumb %}
+  <a class="entry-media{% if item.square %} is-square{% endif %}" href="{{ item.image | default: item.thumb | relative_url }}" data-viewer aria-label="View figure: {{ item.title | escape }}">
+    <img src="{{ item.thumb | relative_url }}" alt="{{ item.title | split: ':' | first | escape }} overview figure" loading="lazy" decoding="async">
+  </a>
+  {%- endif %}
+  <div class="entry-body">
+    <h3 class="entry-title">
+      {%- if primary -%}<a href="{{ primary.url | relative_url }}">{{ item.title }}</a>{%- else -%}{{ item.title }}{%- endif -%}
+    </h3>
+    {%- if item.authors %}
+    <p class="entry-authors">{{ item.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endif %}
+    <p class="entry-venue"><span class="venue">{{ item.venue }}</span>{% if item.badge %}<span class="badge">{{ item.badge }}</span>{% endif %}</p>
+    {%- if item.note %}
+    <p class="entry-note">{{ item.note }}</p>
+    {%- endif %}
+    {%- if item.summary %}
+    <p class="entry-summary">{{ item.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endif %}
+    {%- if item.links or item.details %}
+    <div class="entry-links">
+      {%- for link in item.links %}
+      <a class="chip" href="{{ link.url | relative_url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>
+      {%- endfor %}
+      {%- if item.details %}
+      <button class="chip chip-toggle" type="button" data-toggle aria-expanded="false" aria-controls="{{ item.id }}-details"><span class="label">Details</span>{% include icon.html name="chevron" %}</button>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- if item.details %}
+    <div class="details" id="{{ item.id }}-details">
+      <ul>
+        {%- for d in item.details %}
+        <li>{{ d | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</article>

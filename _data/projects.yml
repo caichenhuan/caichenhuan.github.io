@@ -1,0 +1,29 @@
+# Research and other projects, newest first. Same fields as publications.yml.
+- id: bridgesplat
+  title: "BridgeSplat: Generative View Augmentation for Multi-View Reference-Free Gaussian Splatting"
+  authors: "**C. Cai** (first author)"
+  venue: "ETH Zurich, Computer Vision and Geometry Group · Aug 2025 – Mar 2026"
+  badge: "Under review"
+  note: "Advised by Dr. Fangjinhua Wang and Prof. Marc Pollefeys"
+  thumb: /images/site/bridgesplat-thumb.jpg
+  image: /images/site/bridgesplat.jpg
+  summary: "Novel view synthesis from a few unposed, low-overlap images. Diffusion-generated views are combined with permutation-equivariant Gaussian fusion, so the reconstruction no longer depends on picking a reference view. Beats NoPoSplat on RE10K and DL3DV."
+  details:
+    - "Identified failure modes of prior pose-free methods such as NoPoSplat: quality drops with **low-overlap inputs** and results are **sensitive to input order**."
+    - "**Generative prior:** diffusion models and a camera-pose selection strategy produce augmented views that improve reconstruction quality and stability."
+    - "**Gaussian fusion:** a permutation-equivariant Transformer with local-to-global fusion extends the model to many views and removes the input-order dependency."
+    - "Replaced camera-intrinsic embeddings with a prediction network, making the pipeline independent of known intrinsics."
+    - "Better LPIPS, PSNR and SSIM than NoPoSplat on RE10K and DL3DV under pose-free reconstruction."
+
+- id: image-to-prompts
+  title: "Stable Diffusion: Image to Prompts"
+  venue: "Kaggle competition · Feb – May 2023"
+  badge: "Silver medal · Top 5%"
+  thumb: /images/site/sd-image-to-prompt-thumb.jpg
+  square: true
+  summary: "Recovering the text prompt behind a Stable Diffusion image by regressing images into a sentence-embedding space."
+  details:
+    - "**Data:** validated the approach on COCO and the official SD2 set, then built a 1.8M-image training set by pairing POLO captions with SD2 generations."
+    - "**Model:** encoded prompts into 384-d vectors with a Sentence-Transformer and trained ViT / ConvNeXt image encoders to match them with a cosine loss."
+    - "**Refinement:** higher input resolution, layer-wise learning rates, re-initialised head, no dropout, and adversarial weight perturbation (AWP)."
+    - "**Ensembling:** four cross-validation folds plus one full-data model, combined with weight search."

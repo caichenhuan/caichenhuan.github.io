@@ -1,31 +1,99 @@
----
-layout: compress
----
-
-{% include base_path %}
-
+{%- assign author = site.author -%}
+{%- if page.url == "/" -%}
+  {%- assign doc_title = site.title -%}
+{%- else -%}
+  {%- assign doc_title = page.title | append: " · " | append: site.title -%}
+{%- endif -%}
+{%- assign doc_description = page.description | default: site.description | strip_html | strip_newlines -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ doc_title | escape }}</title>
+  <meta name="description" content="{{ doc_description | escape }}">
+  <meta name="author" content="{{ author.name | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
 
-  <body>
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ doc_title | escape }}">
+  <meta property="og:description" content="{{ doc_description | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ author.avatar | absolute_url }}">
+  <meta name="twitter:card" content="summary">
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 
-    {{ content }}
+  <link rel="icon" href="{{ '/images/site/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/images/site/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/images/site/apple-touch-icon.png' | relative_url }}">
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ author.name | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "image": {{ author.avatar | absolute_url | jsonify }},
+    "jobTitle": {{ author.role | jsonify }},
+    "affiliation": { "@type": "CollegeOrUniversity", "name": {{ author.employer | jsonify }} },
+    "sameAs": [
+      {%- if author.googlescholar %}{{ author.googlescholar | jsonify }},{% endif %}
+      "https://github.com/{{ author.github }}",
+      "https://www.linkedin.com/in/{{ author.linkedin }}"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ author.short_name | default: author.name }}</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        {%- for link in site.data.navigation.main %}
+        <a href="{{ link.url | relative_url }}"{% if link.section %} data-section="{{ link.section }}"{% endif %}>{{ link.title }}</a>
+        {%- endfor %}
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="when-light">{% include icon.html name="moon" %}</span>
+          <span class="when-dark">{% include icon.html name="sun" %}</span>
+        </button>
+        <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          {% include icon.html name="menu" %}
+        </button>
+      </div>
     </div>
+  </header>
 
-    {% include scripts.html %}
+  <main id="content" class="container">
+    {{ content }}
+  </main>
 
-  </body>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ author.short_name | default: author.name }}</p>
+      <p>Last updated {{ site.time | date: "%B %Y" }}</p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
 </html>

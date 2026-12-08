@@ -1,0 +1,8 @@
+- group: "Research"
+  items: [3D reconstruction, Gaussian Splatting, Diffusion models, Vision-and-language navigation, Video understanding, Detection & segmentation]
+
+- group: "Engineering"
+  items: [Python, C++, PyTorch, CUDA, Hugging Face Transformers, Diffusers, Distributed training]
+
+- group: "Tools"
+  items: [Linux, Git, Bash, Weights & Biases, scikit-learn, XGBoost, LightGBM]

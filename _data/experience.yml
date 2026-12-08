@@ -1,0 +1,28 @@
+# Newest first. `summary` and `details` support Markdown.
+- role: "Master's Thesis"
+  org: "ETH Zurich & Google Research Zurich"
+  location: "Zurich, Switzerland"
+  date: "Jul 2026 – Present"
+  summary: "**GeoWalk:** camera geolocation from a single landmark photo. Conditional flow matching proposes candidate camera positions, which are refined with reference-image geometry and distance cues to estimate where the photographer stood."
+
+- role: "Research Assistant, 3D Vision"
+  org: "ETH Zurich, Computer Vision and Geometry Group"
+  location: "Zurich, Switzerland"
+  date: "Aug 2025 – Mar 2026"
+  summary: "Pose-free, sparse-view 3D Gaussian Splatting ([BridgeSplat](#bridgesplat)) with Prof. Marc Pollefeys and Dr. Fangjinhua Wang."
+
+- role: "Computer Vision Algorithm Intern"
+  org: "NetEase Youdao"
+  location: "Beijing, China"
+  date: "Apr 2022 – Jun 2022"
+  summary: "Led the finger-on-paper contact detection module for the *Aladdin* smart desk lamp."
+  details:
+    - "**Phase 1:** generated pseudo-labels, built preprocessing, and benchmarked YOLOv5 / YOLOX, achieving reliable separation with the lights on."
+    - "**Phase 2:** expanded the dataset with heavy augmentation and tracking-based methods; the final model exceeded **80% accuracy** in lights-off scenes and shipped in later product releases."
+
+- role: "Machine Learning Research Assistant"
+  org: "McGill University"
+  summary: "Single-cell analysis and active-learning tools with Prof. Jun Ding."
+  details:
+    - "Built a Dash web app for AnnData preprocessing, dimensionality reduction, clustering and visualisation."
+    - "Processed single-cell data with *Scanpy* and inferred cellular trajectories with *Velocyto* to study lung epithelial cell differentiation."

@@ -1,0 +1,34 @@
+# Peer-reviewed papers, newest first.
+# `authors`: wrap your own name in ** ** to highlight it. `*` marks equal contribution.
+# `details` items support Markdown.
+- id: shapenav
+  title: "ShapeNav: 3D Geometric Perception and Reasoning for Multi-Floor Vision-and-Language Navigation"
+  authors: "Y. Wu\\*, **C. Cai\\***, L. Yan, M. Li, C. Xu, G. Min, F. Guan, J. Zhang, B. Lin, P. Li"
+  venue: "ACM International Conference on Multimedia (ACM MM), 2026"
+  thumb: /images/site/shapenav-thumb.jpg
+  image: /images/site/shapenav.jpg
+  links:
+    - label: Paper
+      url: https://doi.org/10.1145/3767308.3835502
+  summary: "A point-cloud + VLM framework that gives vision-and-language navigation agents explicit 3D geometric perception without any 3D pre-training. State of the art on R2R and the multi-floor F2F benchmark."
+  details:
+    - "Motivated by the lack of explicit 3D geometric perception in prior VLN methods, and by how hard it is for 2D-pretrained VLMs to extract 3D geometric features."
+    - "Designed **Geometric Patch Extraction (GPE)** and **Masked Optimal Transport (MOT)** to align 3D shape features with 2D visual features for cross-modal fusion."
+    - "Improves success rate by 3% over DUET and reduces navigation error by 0.29 m, outperforming NavGPT-2 and other state-of-the-art models."
+
+- id: star
+  title: "STaR: Multi-Granular Spatio-Temporal Reasoning for Long-Form Dense Video Captioning"
+  authors: "Y. Wu\\*, **C. Cai\\***, H. Li, Z. Bai, L. Yan"
+  venue: "European Conference on Artificial Intelligence (ECAI), 2025"
+  thumb: /images/site/star-thumb.jpg
+  image: /images/site/star.jpg
+  links:
+    - label: PDF
+      url: /files/STAR-ECAI.pdf
+    - label: DOI
+      url: https://doi.org/10.3233/FAIA251078
+  summary: "A multi-granular spatio-temporal reasoning framework that combines local and long-range temporal context with spatial features to caption events in long videos. +16.8 CIDEr on SoccerNet-Caption."
+  details:
+    - "Addresses weak long-range context understanding and degraded spatial information in existing dense video captioning methods."
+    - "A **Context Capture (CC)** module fuses global context with short-window local features; a **Spatial Semantic Synthesis (SSS)** module uses hash encoding to strengthen spatial perception."
+    - "Dynamic positional encoding models cross-view spatial semantics. State of the art on SoccerNet-Caption, also improving BLEU and METEOR."
