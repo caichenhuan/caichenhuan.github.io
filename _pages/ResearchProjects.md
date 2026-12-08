@@ -11,14 +11,14 @@ redirect_from:
 
 <section class="project-card project-card--featured" markdown="1">
 <a id="multi-view-3d-reconstruction"></a>
-<div class="project-title">GenSplat: Generative View Augmentation for Multi-View Reference-Free Gaussian Splatting</div>
+<div class="project-title">BridgeSplat: Generative View Augmentation for Multi-View Reference-Free Gaussian Splatting</div>
 <div class="project-meta">Advisor: Dr. Fangjinhua Wang, Prof. Marc Pollefeys (ETH Zurich)</div>
-<img class="project-image" src="/images/structure_gensplat.png" alt="GenSplat architecture">
+<img class="project-image" src="/images/structure_bridgesplat.png" alt="BridgeSplat architecture">
 
 <p class="project-topic">Topic: <strong>sparse-view 3D Gaussian reconstruction</strong>.</p>
 
 - Identified limitations of prior work (e.g., NoPoSplat) for novel view synthesis, including quality degradation with **low-overlap inputs** and **sensitivity to input order**.
-- Proposed **GenSplat**, a generative-prior-based Gaussian fusion framework with more robust Gaussian generation.
+- Proposed **BridgeSplat**, a generative-prior-based Gaussian fusion framework with more robust Gaussian generation.
 - **Generative prior**: leveraged diffusion models and camera pose selection strategies for data augmentation to improve reconstruction quality.
 - **Gaussian fusion**: designed a permutation-equivariant Transformer and local-to-global Gaussian fusion to support multi-view extension and remove input-order dependency.
 - Achieved better LPIPS, PSNR, SSIM and qualitative results than NoPoSplat on RE10K and DL3DV under pose-free reconstruction settings.
